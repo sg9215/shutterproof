@@ -2,7 +2,7 @@
 
 - tool: shutterproof 1.0.0
 - input: examples/fixtures/geotag.webp (1564 bytes)
-- output: /home/z/my-project/shutterproof/examples/stripped/geotag.stripped.webp (48 bytes)
+- output: examples/stripped/geotag.stripped.webp (48 bytes)
 - container: WebP
 - input sha256: 8b89be10e7cea0ef9bca0615a23864d222e19364d32271a43d7907ac48b35508
 - output sha256: 321a17b34f12f8dde1aadb8bf02c27444d84474b5756f8f4d9cd30e9fcf2136b

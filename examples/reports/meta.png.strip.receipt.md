@@ -2,7 +2,7 @@
 
 - tool: shutterproof 1.0.0
 - input: examples/fixtures/meta.png (1770 bytes)
-- output: /home/z/my-project/shutterproof/examples/stripped/meta.stripped.png (133 bytes)
+- output: examples/stripped/meta.stripped.png (133 bytes)
 - container: PNG
 - input sha256: 2058c51b8f7c6303e658a0dac74fa76caac1a4ba648525cd7ea33615150a5edf
 - output sha256: 961acea88beb93a702c243da92dd5aab643390286668ba0e57b5bd3e3e8fcf41

@@ -20,7 +20,7 @@
   "input": "examples/fixtures/meta.png",
   "input_sha256": "2058c51b8f7c6303e658a0dac74fa76caac1a4ba648525cd7ea33615150a5edf",
   "original_untouched": true,
-  "output": "/home/z/my-project/shutterproof/examples/stripped/meta.stripped.png",
+  "output": "examples/stripped/meta.stripped.png",
   "output_sha256": "961acea88beb93a702c243da92dd5aab643390286668ba0e57b5bd3e3e8fcf41",
   "tool": "shutterproof",
   "version": "1.0.0"

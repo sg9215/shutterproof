@@ -1455,12 +1455,14 @@ def cmd_strip(args):
     out = res["output"]
     atomic_write(out_path, out)
     out_sha = hashlib.sha256(out).hexdigest()
-    receipt_md = render_receipt(res, args.file, out_path, in_sha, out_sha)
+    # receipts carry the user-given (relative) paths so artifacts replay
+    # byte-identically in any checkout; abspath is only for alias checks
+    receipt_md = render_receipt(res, args.file, args.output, in_sha, out_sha)
     if args.receipt_md:
         atomic_write(args.receipt_md, receipt_md.encode("utf-8"))
     if args.receipt_json:
         atomic_write(args.receipt_json,
-                     json.dumps(receipt_json(res, args.file, out_path, in_sha, out_sha),
+                     json.dumps(receipt_json(res, args.file, args.output, in_sha, out_sha),
                                 indent=2, sort_keys=True, ensure_ascii=False).encode("utf-8"))
     if not args.quiet:
         sys.stdout.write(receipt_md)
