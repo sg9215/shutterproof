@@ -1,0 +1,27 @@
+{
+  "after": {
+    "container": "JPEG",
+    "risk": 0,
+    "verdict": "CLEAR"
+  },
+  "after_findings": 0,
+  "before": {
+    "container": "JPEG",
+    "risk": 99,
+    "verdict": "CAUTION"
+  },
+  "before_findings": 20,
+  "container": "JPEG",
+  "fidelity": {
+    "image_data": "scan bytes byte-identical",
+    "scan_sha256_after": "ed6f51cc707e684c81f18274b559945f9b44297a6e489d270b88ed5ab000f072",
+    "scan_sha256_before": "ed6f51cc707e684c81f18274b559945f9b44297a6e489d270b88ed5ab000f072"
+  },
+  "input": "examples/fixtures/gps.jpg",
+  "input_sha256": "cff43df574df3c07820229882de893430e4581282861f00416ecfd678619128d",
+  "original_untouched": true,
+  "output": "/home/z/my-project/shutterproof/examples/stripped/gps.stripped.jpg",
+  "output_sha256": "65afeff9a8bd8c3c1c27ad038af6a25f00641d074030d585e1f4cf7a77fd6b33",
+  "tool": "shutterproof",
+  "version": "1.0.0"
+}

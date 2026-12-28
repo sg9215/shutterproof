@@ -1,0 +1,37 @@
+{
+  "container": "JPEG",
+  "dimensions": null,
+  "finding_count": 2,
+  "findings": [
+    {
+      "code": "SP-020",
+      "evidence": [
+        "segment needs 4100 bytes, file has 26 (metadata surface uncompletable)"
+      ],
+      "note": "",
+      "offset": 2,
+      "severity": "CRIT",
+      "surface": "JPEG APP/COM segment #0",
+      "title": "truncated-metadata"
+    },
+    {
+      "code": "SP-020",
+      "evidence": [
+        "no SOS marker: image data region missing/truncated"
+      ],
+      "note": "",
+      "offset": 2,
+      "severity": "HIGH",
+      "surface": "JPEG container",
+      "title": "truncated-metadata"
+    }
+  ],
+  "input": "examples/fixtures/truncated.jpg",
+  "masking_operations": 0,
+  "risk": 100,
+  "sha256": "00f0965081192633b47345f26888a73460c6ef0ed7cade8d24f0f683a4f7bcd2",
+  "size": 26,
+  "tool": "shutterproof",
+  "verdict": "REFUSE",
+  "version": "1.0.0"
+}

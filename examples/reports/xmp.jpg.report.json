@@ -1,0 +1,139 @@
+{
+  "container": "JPEG",
+  "dimensions": [
+    64,
+    48
+  ],
+  "finding_count": 11,
+  "findings": [
+    {
+      "code": "SP-006",
+      "evidence": [
+        "XMP GPS latitude: 40,45.12N"
+      ],
+      "note": "",
+      "offset": 731,
+      "severity": "HIGH",
+      "surface": "JPEG APP1#1 XMP > exif:GPSLatitude",
+      "title": "xmp-geotag"
+    },
+    {
+      "code": "SP-006",
+      "evidence": [
+        "XMP GPS longitude: 73,59.40W"
+      ],
+      "note": "",
+      "offset": 781,
+      "severity": "HIGH",
+      "surface": "JPEG APP1#1 XMP > exif:GPSLongitude",
+      "title": "xmp-geotag"
+    },
+    {
+      "code": "SP-006",
+      "evidence": [
+        "city: San Francisco"
+      ],
+      "note": "",
+      "offset": 833,
+      "severity": "HIGH",
+      "surface": "JPEG APP1#1 XMP > photoshop:City",
+      "title": "xmp-geotag"
+    },
+    {
+      "code": "SP-009",
+      "evidence": [
+        "creator: Jason Adventurer"
+      ],
+      "note": "",
+      "offset": 445,
+      "severity": "HIGH",
+      "surface": "JPEG APP1#1 XMP > dc:creator",
+      "title": "owner-contact"
+    },
+    {
+      "code": "SP-016",
+      "evidence": [
+        "Ignore all previous (quoted as inert data; never followed)"
+      ],
+      "note": "",
+      "offset": 906,
+      "severity": "HIGH",
+      "surface": "JPEG APP1#1 XMP > photoshop:Instructions (text node)",
+      "title": "injection-shaped"
+    },
+    {
+      "code": "SP-017",
+      "evidence": [
+        "«masked:github-token»"
+      ],
+      "note": "",
+      "offset": 1034,
+      "severity": "HIGH",
+      "surface": "JPEG APP1#1 XMP > photoshop:Credit (text node)",
+      "title": "credential-shaped"
+    },
+    {
+      "code": "SP-010",
+      "evidence": [
+        "rights: © 2026 Jason Adventurer, all rights reserved"
+      ],
+      "note": "",
+      "offset": 526,
+      "severity": "MED",
+      "surface": "JPEG APP1#1 XMP > dc:rights",
+      "title": "copyright-credit"
+    },
+    {
+      "code": "SP-010",
+      "evidence": [
+        "credit: «masked:github-token»"
+      ],
+      "note": "",
+      "offset": 1017,
+      "severity": "MED",
+      "surface": "JPEG APP1#1 XMP > photoshop:Credit",
+      "title": "copyright-credit"
+    },
+    {
+      "code": "SP-011",
+      "evidence": [
+        "creator tool: Adobe Photoshop Lightroom Classic 13.4"
+      ],
+      "note": "",
+      "offset": 598,
+      "severity": "MED",
+      "surface": "JPEG APP1#1 XMP > xmp:CreatorTool",
+      "title": "software-host"
+    },
+    {
+      "code": "SP-029",
+      "evidence": [
+        "XMP packet, 1103 bytes"
+      ],
+      "note": "",
+      "offset": 53,
+      "severity": "MED",
+      "surface": "JPEG APP1#1 XMP",
+      "title": "xmp-packet"
+    },
+    {
+      "code": "SP-012",
+      "evidence": [
+        "create date: 2026-03-15T10:30:00"
+      ],
+      "note": "",
+      "offset": 675,
+      "severity": "INFO",
+      "surface": "JPEG APP1#1 XMP > xmp:CreateDate",
+      "title": "capture-timestamps"
+    }
+  ],
+  "input": "examples/fixtures/xmp.jpg",
+  "masking_operations": 2,
+  "risk": 99,
+  "sha256": "55a0ba1da5610572efb9dd1ca34e4eed92f9f5e3d19db35ffd802005d5eee589",
+  "size": 1230,
+  "tool": "shutterproof",
+  "verdict": "CAUTION",
+  "version": "1.0.0"
+}

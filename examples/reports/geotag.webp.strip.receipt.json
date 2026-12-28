@@ -1,0 +1,27 @@
+{
+  "after": {
+    "container": "WebP",
+    "risk": 0,
+    "verdict": "CLEAR"
+  },
+  "after_findings": 0,
+  "before": {
+    "container": "WebP",
+    "risk": 99,
+    "verdict": "CAUTION"
+  },
+  "before_findings": 24,
+  "container": "WebP",
+  "fidelity": {
+    "image_data": "bitstream chunks byte-identical",
+    "pixel_sha256_after": "0f5f5bba7ce09dba327098a601bca619acf51bca54247d198bb7419716902ff9",
+    "pixel_sha256_before": "0f5f5bba7ce09dba327098a601bca619acf51bca54247d198bb7419716902ff9"
+  },
+  "input": "examples/fixtures/geotag.webp",
+  "input_sha256": "8b89be10e7cea0ef9bca0615a23864d222e19364d32271a43d7907ac48b35508",
+  "original_untouched": true,
+  "output": "/home/z/my-project/shutterproof/examples/stripped/geotag.stripped.webp",
+  "output_sha256": "321a17b34f12f8dde1aadb8bf02c27444d84474b5756f8f4d9cd30e9fcf2136b",
+  "tool": "shutterproof",
+  "version": "1.0.0"
+}

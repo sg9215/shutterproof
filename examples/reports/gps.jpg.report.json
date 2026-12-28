@@ -1,0 +1,238 @@
+{
+  "container": "JPEG",
+  "dimensions": [
+    64,
+    48
+  ],
+  "finding_count": 20,
+  "findings": [
+    {
+      "code": "SP-001",
+      "evidence": [
+        "GPS fix at lat 40.75, lon -73.99 (precision reduced in reports)"
+      ],
+      "note": "",
+      "offset": null,
+      "severity": "HIGH",
+      "surface": "JPEG APP1#1 EXIF > IFD0 > GPS IFD > GPS latitude+longitude",
+      "title": "gps-coordinates"
+    },
+    {
+      "code": "SP-008",
+      "evidence": [
+        "serial DF123456789"
+      ],
+      "note": "",
+      "offset": 214,
+      "severity": "HIGH",
+      "surface": "JPEG APP1#1 EXIF > IFD0 > Exif IFD > tag 0xA431 BodySerialNumber",
+      "title": "body-serial"
+    },
+    {
+      "code": "SP-009",
+      "evidence": [
+        "J. Photographer"
+      ],
+      "note": "",
+      "offset": 124,
+      "severity": "HIGH",
+      "surface": "JPEG APP1#1 EXIF > IFD0 > tag 0x013B Artist",
+      "title": "owner-contact"
+    },
+    {
+      "code": "SP-004",
+      "evidence": [
+        "GPSSatellites = 12"
+      ],
+      "note": "",
+      "offset": 316,
+      "severity": "MED",
+      "surface": "JPEG APP1#1 EXIF > IFD0 > GPS IFD > tag 0x0008 GPSSatellites",
+      "title": "gps-extended"
+    },
+    {
+      "code": "SP-004",
+      "evidence": [
+        "GPSStatus = A"
+      ],
+      "note": "",
+      "offset": 328,
+      "severity": "MED",
+      "surface": "JPEG APP1#1 EXIF > IFD0 > GPS IFD > tag 0x0009 GPSStatus",
+      "title": "gps-extended"
+    },
+    {
+      "code": "SP-004",
+      "evidence": [
+        "GPSSpeedRef = K"
+      ],
+      "note": "",
+      "offset": 340,
+      "severity": "MED",
+      "surface": "JPEG APP1#1 EXIF > IFD0 > GPS IFD > tag 0x000C GPSSpeedRef",
+      "title": "gps-extended"
+    },
+    {
+      "code": "SP-004",
+      "evidence": [
+        "GPSMapDatum = WGS-84"
+      ],
+      "note": "",
+      "offset": 376,
+      "severity": "MED",
+      "surface": "JPEG APP1#1 EXIF > IFD0 > GPS IFD > tag 0x0012 GPSMapDatum",
+      "title": "gps-extended"
+    },
+    {
+      "code": "SP-005",
+      "evidence": [
+        "GPSSpeed = [45.0]"
+      ],
+      "note": "",
+      "offset": 352,
+      "severity": "MED",
+      "surface": "JPEG APP1#1 EXIF > IFD0 > GPS IFD > tag 0x000D GPSSpeed",
+      "title": "gps-movement"
+    },
+    {
+      "code": "SP-005",
+      "evidence": [
+        "GPSTrack = [180.0]"
+      ],
+      "note": "",
+      "offset": 364,
+      "severity": "MED",
+      "surface": "JPEG APP1#1 EXIF > IFD0 > GPS IFD > tag 0x000F GPSTrack",
+      "title": "gps-movement"
+    },
+    {
+      "code": "SP-010",
+      "evidence": [
+        "(c) 2026 J. Photographer"
+      ],
+      "note": "",
+      "offset": 136,
+      "severity": "MED",
+      "surface": "JPEG APP1#1 EXIF > IFD0 > tag 0x8298 Copyright",
+      "title": "copyright-credit"
+    },
+    {
+      "code": "SP-011",
+      "evidence": [
+        "shutterproof-demo "
+      ],
+      "note": "",
+      "offset": 100,
+      "severity": "MED",
+      "surface": "JPEG APP1#1 EXIF > IFD0 > tag 0x0131 Software",
+      "title": "software-host"
+    },
+    {
+      "code": "SP-028",
+      "evidence": [
+        "23 chars of user comment"
+      ],
+      "note": "",
+      "offset": 202,
+      "severity": "MED",
+      "surface": "JPEG APP1#1 EXIF > IFD0 > Exif IFD > tag 0x9286 UserComment",
+      "title": "text-surface"
+    },
+    {
+      "code": "SP-002",
+      "evidence": [
+        "altitude 25.5 m"
+      ],
+      "note": "",
+      "offset": 292,
+      "severity": "LOW",
+      "surface": "JPEG APP1#1 EXIF > IFD0 > GPS IFD > tag 0x0006 GPSAltitude",
+      "title": "gps-altitude"
+    },
+    {
+      "code": "SP-003",
+      "evidence": [
+        "GPSTimeStamp rationals: [14.0, 30.0, 0.0]"
+      ],
+      "note": "",
+      "offset": 304,
+      "severity": "LOW",
+      "surface": "JPEG APP1#1 EXIF > IFD0 > GPS IFD > tag 0x0007 GPSTimeStamp",
+      "title": "gps-timestamp"
+    },
+    {
+      "code": "SP-003",
+      "evidence": [
+        "GPSDateStamp 2026:03:15"
+      ],
+      "note": "",
+      "offset": 388,
+      "severity": "LOW",
+      "surface": "JPEG APP1#1 EXIF > IFD0 > GPS IFD > tag 0x001D GPSDateStamp",
+      "title": "gps-timestamp"
+    },
+    {
+      "code": "SP-007",
+      "evidence": [
+        "AcmeCam Industrie"
+      ],
+      "note": "",
+      "offset": 40,
+      "severity": "INFO",
+      "surface": "JPEG APP1#1 EXIF > IFD0 > tag 0x010F Make",
+      "title": "camera-identity"
+    },
+    {
+      "code": "SP-007",
+      "evidence": [
+        "Alpha 900"
+      ],
+      "note": "",
+      "offset": 52,
+      "severity": "INFO",
+      "surface": "JPEG APP1#1 EXIF > IFD0 > tag 0x0110 Model",
+      "title": "camera-identity"
+    },
+    {
+      "code": "SP-012",
+      "evidence": [
+        "2026:03:15 10:30:00"
+      ],
+      "note": "",
+      "offset": 178,
+      "severity": "INFO",
+      "surface": "JPEG APP1#1 EXIF > IFD0 > Exif IFD > tag 0x9003 DateTimeOriginal",
+      "title": "capture-timestamps"
+    },
+    {
+      "code": "SP-012",
+      "evidence": [
+        "2026:03:15 10:30:44"
+      ],
+      "note": "",
+      "offset": 190,
+      "severity": "INFO",
+      "surface": "JPEG APP1#1 EXIF > IFD0 > Exif IFD > tag 0x9004 DateTimeDigitized",
+      "title": "capture-timestamps"
+    },
+    {
+      "code": "SP-012",
+      "evidence": [
+        "2026:03:15 10:31:02"
+      ],
+      "note": "",
+      "offset": 112,
+      "severity": "INFO",
+      "surface": "JPEG APP1#1 EXIF > IFD0 > tag 0x0132 DateTime",
+      "title": "capture-timestamps"
+    }
+  ],
+  "input": "examples/fixtures/gps.jpg",
+  "masking_operations": 0,
+  "risk": 99,
+  "sha256": "cff43df574df3c07820229882de893430e4581282861f00416ecfd678619128d",
+  "size": 804,
+  "tool": "shutterproof",
+  "verdict": "CAUTION",
+  "version": "1.0.0"
+}

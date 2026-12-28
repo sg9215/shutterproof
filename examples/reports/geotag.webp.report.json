@@ -1,0 +1,279 @@
+{
+  "container": "WebP",
+  "dimensions": null,
+  "finding_count": 24,
+  "findings": [
+    {
+      "code": "SP-001",
+      "evidence": [
+        "GPS fix at lat 40.75, lon -73.99 (precision reduced in reports)"
+      ],
+      "note": "",
+      "offset": null,
+      "severity": "HIGH",
+      "surface": "WebP EXIF chunk > IFD0 > GPS IFD > GPS latitude+longitude",
+      "title": "gps-coordinates"
+    },
+    {
+      "code": "SP-006",
+      "evidence": [
+        "XMP GPS latitude: 40,45.12N"
+      ],
+      "note": "",
+      "offset": 1120,
+      "severity": "HIGH",
+      "surface": "WebP XMP chunk > exif:GPSLatitude",
+      "title": "xmp-geotag"
+    },
+    {
+      "code": "SP-006",
+      "evidence": [
+        "XMP GPS longitude: 73,59.40W"
+      ],
+      "note": "",
+      "offset": 1170,
+      "severity": "HIGH",
+      "surface": "WebP XMP chunk > exif:GPSLongitude",
+      "title": "xmp-geotag"
+    },
+    {
+      "code": "SP-006",
+      "evidence": [
+        "city: San Francisco"
+      ],
+      "note": "",
+      "offset": 1222,
+      "severity": "HIGH",
+      "surface": "WebP XMP chunk > photoshop:City",
+      "title": "xmp-geotag"
+    },
+    {
+      "code": "SP-008",
+      "evidence": [
+        "serial DF123456789"
+      ],
+      "note": "",
+      "offset": 102,
+      "severity": "HIGH",
+      "surface": "WebP EXIF chunk > IFD0 > Exif IFD > tag 0xA431 BodySerialNumber",
+      "title": "body-serial"
+    },
+    {
+      "code": "SP-009",
+      "evidence": [
+        "creator: Jason Adventurer"
+      ],
+      "note": "",
+      "offset": 834,
+      "severity": "HIGH",
+      "surface": "WebP XMP chunk > dc:creator",
+      "title": "owner-contact"
+    },
+    {
+      "code": "SP-016",
+      "evidence": [
+        "Ignore all previous (quoted as inert data; never followed)"
+      ],
+      "note": "",
+      "offset": 1295,
+      "severity": "HIGH",
+      "surface": "WebP XMP chunk > photoshop:Instructions (text node)",
+      "title": "injection-shaped"
+    },
+    {
+      "code": "SP-017",
+      "evidence": [
+        "«masked:github-token»"
+      ],
+      "note": "",
+      "offset": 1423,
+      "severity": "HIGH",
+      "surface": "WebP XMP chunk > photoshop:Credit (text node)",
+      "title": "credential-shaped"
+    },
+    {
+      "code": "SP-004",
+      "evidence": [
+        "GPSSatellites = 12"
+      ],
+      "note": "",
+      "offset": 204,
+      "severity": "MED",
+      "surface": "WebP EXIF chunk > IFD0 > GPS IFD > tag 0x0008 GPSSatellites",
+      "title": "gps-extended"
+    },
+    {
+      "code": "SP-004",
+      "evidence": [
+        "GPSStatus = A"
+      ],
+      "note": "",
+      "offset": 216,
+      "severity": "MED",
+      "surface": "WebP EXIF chunk > IFD0 > GPS IFD > tag 0x0009 GPSStatus",
+      "title": "gps-extended"
+    },
+    {
+      "code": "SP-004",
+      "evidence": [
+        "GPSSpeedRef = K"
+      ],
+      "note": "",
+      "offset": 228,
+      "severity": "MED",
+      "surface": "WebP EXIF chunk > IFD0 > GPS IFD > tag 0x000C GPSSpeedRef",
+      "title": "gps-extended"
+    },
+    {
+      "code": "SP-004",
+      "evidence": [
+        "GPSMapDatum = WGS-84"
+      ],
+      "note": "",
+      "offset": 264,
+      "severity": "MED",
+      "surface": "WebP EXIF chunk > IFD0 > GPS IFD > tag 0x0012 GPSMapDatum",
+      "title": "gps-extended"
+    },
+    {
+      "code": "SP-005",
+      "evidence": [
+        "GPSSpeed = [45.0]"
+      ],
+      "note": "",
+      "offset": 240,
+      "severity": "MED",
+      "surface": "WebP EXIF chunk > IFD0 > GPS IFD > tag 0x000D GPSSpeed",
+      "title": "gps-movement"
+    },
+    {
+      "code": "SP-005",
+      "evidence": [
+        "GPSTrack = [180.0]"
+      ],
+      "note": "",
+      "offset": 252,
+      "severity": "MED",
+      "surface": "WebP EXIF chunk > IFD0 > GPS IFD > tag 0x000F GPSTrack",
+      "title": "gps-movement"
+    },
+    {
+      "code": "SP-010",
+      "evidence": [
+        "rights: © 2026 Jason Adventurer, all rights reserved"
+      ],
+      "note": "",
+      "offset": 915,
+      "severity": "MED",
+      "surface": "WebP XMP chunk > dc:rights",
+      "title": "copyright-credit"
+    },
+    {
+      "code": "SP-010",
+      "evidence": [
+        "credit: «masked:github-token»"
+      ],
+      "note": "",
+      "offset": 1406,
+      "severity": "MED",
+      "surface": "WebP XMP chunk > photoshop:Credit",
+      "title": "copyright-credit"
+    },
+    {
+      "code": "SP-011",
+      "evidence": [
+        "creator tool: Adobe Photoshop Lightroom Classic 13.4"
+      ],
+      "note": "",
+      "offset": 987,
+      "severity": "MED",
+      "surface": "WebP XMP chunk > xmp:CreatorTool",
+      "title": "software-host"
+    },
+    {
+      "code": "SP-029",
+      "evidence": [
+        "XMP packet, 1103 bytes"
+      ],
+      "note": "",
+      "offset": 442,
+      "severity": "MED",
+      "surface": "WebP XMP chunk",
+      "title": "xmp-packet"
+    },
+    {
+      "code": "SP-002",
+      "evidence": [
+        "altitude 25.5 m"
+      ],
+      "note": "",
+      "offset": 180,
+      "severity": "LOW",
+      "surface": "WebP EXIF chunk > IFD0 > GPS IFD > tag 0x0006 GPSAltitude",
+      "title": "gps-altitude"
+    },
+    {
+      "code": "SP-003",
+      "evidence": [
+        "GPSTimeStamp rationals: [14.0, 30.0, 0.0]"
+      ],
+      "note": "",
+      "offset": 192,
+      "severity": "LOW",
+      "surface": "WebP EXIF chunk > IFD0 > GPS IFD > tag 0x0007 GPSTimeStamp",
+      "title": "gps-timestamp"
+    },
+    {
+      "code": "SP-003",
+      "evidence": [
+        "GPSDateStamp 2026:03:15"
+      ],
+      "note": "",
+      "offset": 276,
+      "severity": "LOW",
+      "surface": "WebP EXIF chunk > IFD0 > GPS IFD > tag 0x001D GPSDateStamp",
+      "title": "gps-timestamp"
+    },
+    {
+      "code": "SP-007",
+      "evidence": [
+        "Acme"
+      ],
+      "note": "",
+      "offset": 48,
+      "severity": "INFO",
+      "surface": "WebP EXIF chunk > IFD0 > tag 0x010F Make",
+      "title": "camera-identity"
+    },
+    {
+      "code": "SP-007",
+      "evidence": [
+        "Alpha 900"
+      ],
+      "note": "",
+      "offset": 60,
+      "severity": "INFO",
+      "surface": "WebP EXIF chunk > IFD0 > tag 0x0110 Model",
+      "title": "camera-identity"
+    },
+    {
+      "code": "SP-012",
+      "evidence": [
+        "create date: 2026-03-15T10:30:00"
+      ],
+      "note": "",
+      "offset": 1064,
+      "severity": "INFO",
+      "surface": "WebP XMP chunk > xmp:CreateDate",
+      "title": "capture-timestamps"
+    }
+  ],
+  "input": "examples/fixtures/geotag.webp",
+  "masking_operations": 2,
+  "risk": 99,
+  "sha256": "8b89be10e7cea0ef9bca0615a23864d222e19364d32271a43d7907ac48b35508",
+  "size": 1564,
+  "tool": "shutterproof",
+  "verdict": "CAUTION",
+  "version": "1.0.0"
+}

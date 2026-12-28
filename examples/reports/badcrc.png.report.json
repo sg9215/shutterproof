@@ -1,0 +1,40 @@
+{
+  "container": "PNG",
+  "dimensions": [
+    1,
+    1
+  ],
+  "finding_count": 2,
+  "findings": [
+    {
+      "code": "SP-026",
+      "evidence": [
+        "stored CRC DEADBEEF != computed D5044A94"
+      ],
+      "note": "",
+      "offset": 33,
+      "severity": "HIGH",
+      "surface": "PNG chunk tEXt",
+      "title": "crc-mismatch"
+    },
+    {
+      "code": "SP-028",
+      "evidence": [
+        "holiday 2026"
+      ],
+      "note": "",
+      "offset": 33,
+      "severity": "MED",
+      "surface": "PNG tEXt (Comment)",
+      "title": "text-surface"
+    }
+  ],
+  "input": "examples/fixtures/badcrc.png",
+  "masking_operations": 0,
+  "risk": 37,
+  "sha256": "347457dea4239a8baf086b092c85d84241a0503f90031c6a90e2d2fd5b8d75b0",
+  "size": 102,
+  "tool": "shutterproof",
+  "verdict": "CAUTION",
+  "version": "1.0.0"
+}

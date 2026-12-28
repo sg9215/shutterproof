@@ -1,0 +1,26 @@
+{
+  "container": "UNKNOWN",
+  "dimensions": null,
+  "finding_count": 1,
+  "findings": [
+    {
+      "code": "SP-025",
+      "evidence": [
+        "magic bytes 4749463839610100 not in JPEG/PNG/TIFF/WebP"
+      ],
+      "note": "",
+      "offset": 0,
+      "severity": "CRIT",
+      "surface": "container",
+      "title": "unknown-container"
+    }
+  ],
+  "input": "examples/fixtures/unknown.dat",
+  "masking_operations": 0,
+  "risk": 100,
+  "sha256": "e166f869cdc0a87f67fc5841ad08082c87d0ffa3c1d677956415ea3110e1fd3f",
+  "size": 13,
+  "tool": "shutterproof",
+  "verdict": "REFUSE",
+  "version": "1.0.0"
+}
