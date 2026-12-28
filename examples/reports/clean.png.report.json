@@ -1,0 +1,17 @@
+{
+  "container": "PNG",
+  "dimensions": [
+    1,
+    1
+  ],
+  "finding_count": 0,
+  "findings": [],
+  "input": "examples/fixtures/clean.png",
+  "masking_operations": 0,
+  "risk": 0,
+  "sha256": "033b173fc01b59cd5a3f1110b6710009f563ca2e80cc5ba555ea0af730b7aa0a",
+  "size": 70,
+  "tool": "shutterproof",
+  "verdict": "CLEAR",
+  "version": "1.0.0"
+}

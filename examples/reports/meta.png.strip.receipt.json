@@ -1,0 +1,27 @@
+{
+  "after": {
+    "container": "PNG",
+    "risk": 0,
+    "verdict": "CLEAR"
+  },
+  "after_findings": 0,
+  "before": {
+    "container": "PNG",
+    "risk": 99,
+    "verdict": "CAUTION"
+  },
+  "before_findings": 29,
+  "container": "PNG",
+  "fidelity": {
+    "idat_sha256_after": "6d6d9bc4aeac7193573f0c19d8e7ec469ec37b64b5d651c40bb61faf3c6bc7c8",
+    "idat_sha256_before": "6d6d9bc4aeac7193573f0c19d8e7ec469ec37b64b5d651c40bb61faf3c6bc7c8",
+    "image_data": "IDAT payload byte-identical"
+  },
+  "input": "examples/fixtures/meta.png",
+  "input_sha256": "2058c51b8f7c6303e658a0dac74fa76caac1a4ba648525cd7ea33615150a5edf",
+  "original_untouched": true,
+  "output": "/home/z/my-project/shutterproof/examples/stripped/meta.stripped.png",
+  "output_sha256": "961acea88beb93a702c243da92dd5aab643390286668ba0e57b5bd3e3e8fcf41",
+  "tool": "shutterproof",
+  "version": "1.0.0"
+}

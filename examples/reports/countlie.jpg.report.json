@@ -1,0 +1,40 @@
+{
+  "container": "JPEG",
+  "dimensions": [
+    64,
+    48
+  ],
+  "finding_count": 2,
+  "findings": [
+    {
+      "code": "SP-023",
+      "evidence": [
+        "entry count 32767 exceeds budget 512"
+      ],
+      "note": "count lie",
+      "offset": 38,
+      "severity": "CRIT",
+      "surface": "JPEG APP1#1 EXIF > IFD0",
+      "title": "malformed-ifd"
+    },
+    {
+      "code": "SP-021",
+      "evidence": [
+        "APP1 marked Exif but payload is not TIFF: entry count 32767 exceeds budget"
+      ],
+      "note": "",
+      "offset": 30,
+      "severity": "HIGH",
+      "surface": "JPEG APP1#1 EXIF",
+      "title": "length-lie"
+    }
+  ],
+  "input": "examples/fixtures/countlie.jpg",
+  "masking_operations": 0,
+  "risk": 100,
+  "sha256": "f3a9ed714135d5b64f73bc7532da737fcd5edb1ea2057d246a55fd3fbe1b90b5",
+  "size": 135,
+  "tool": "shutterproof",
+  "verdict": "REFUSE",
+  "version": "1.0.0"
+}

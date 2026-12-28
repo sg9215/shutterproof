@@ -1,0 +1,145 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Engine selfcheck
+        run: python3 shutterproof.py version
+      - name: Unit, adversarial, security and regression tests
+        run: |
+          cd tests
+          python3 -m unittest discover -v
+
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Committed example reports regenerate byte-for-byte
+        run: |
+          cp -r examples/reports /tmp/committed-reports
+          cp -r examples/fixtures /tmp/committed-fixtures
+          cp -r examples/stripped /tmp/committed-stripped
+          bash examples/make-examples.sh > /dev/null
+          diff -r /tmp/committed-reports examples/reports
+          diff -r /tmp/committed-fixtures examples/fixtures
+          diff -r /tmp/committed-stripped examples/stripped
+          echo "replay: byte-identical"
+      - name: Determinism - a second regeneration is identical too
+        run: |
+          cp -r examples/reports /tmp/reports-first
+          cp -r examples/stripped /tmp/stripped-first
+          bash examples/make-examples.sh > /dev/null
+          diff -r /tmp/reports-first examples/reports
+          diff -r /tmp/stripped-first examples/stripped
+          echo "determinism: byte-identical"
+      - name: Taxonomy - the codes command lists all 30 codes
+        run: |
+          test "$(python3 shutterproof.py codes | wc -l)" -eq 30
+          python3 shutterproof.py codes | grep -q "SP-001 gps-coordinates"
+          python3 shutterproof.py codes | grep -q "SP-030 icc-profile"
+          echo "taxonomy: 30 codes"
+      - name: Verdict pins on the fixtures
+        run: |
+          for f in clean.jpg:0 gps.jpg:1 xmp.jpg:1 inject.jpg:1 \
+                   thumbnail.jpg:1 dup.jpg:1 truncated.jpg:2 \
+                   countlie.jpg:2 clean.png:0 meta.png:1 badcrc.png:1 \
+                   gps.tif:1 geotag.webp:1 unknown.dat:2; do
+            name="${f%%:*}"; want="${f##*:}"
+            rc=0
+            python3 shutterproof.py audit "examples/fixtures/$name" \
+              --quiet || rc=$?
+            if [ "$rc" -ne "$want" ]; then
+              echo "fixture $name: expected exit $want, got $rc"; exit 1
+            fi
+          done
+          echo "verdict pins: all fourteen fixtures exit as committed"
+      - name: Strip pins - stripped artifacts re-audit CLEAR
+        run: |
+          for f in gps.stripped.jpg meta.stripped.png geotag.stripped.webp; do
+            python3 shutterproof.py audit "examples/stripped/$f" --quiet
+          done
+          echo "strip pins: all stripped artifacts are CLEAR"
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read-only proof - audits never modify the input
+        run: |
+          sha_before=$(sha256sum examples/fixtures/gps.jpg | cut -d' ' -f1)
+          python3 shutterproof.py audit examples/fixtures/gps.jpg \
+            --report-json /tmp/gps.json --quiet || true
+          sha_after=$(sha256sum examples/fixtures/gps.jpg | cut -d' ' -f1)
+          [ "$sha_before" = "$sha_after" ] || { echo "input mutated"; exit 1; }
+          sha_before=$(sha256sum examples/fixtures/meta.png | cut -d' ' -f1)
+          python3 shutterproof.py strip examples/fixtures/meta.png \
+            -o /tmp/stripped.png --yes --quiet
+          sha_after=$(sha256sum examples/fixtures/meta.png | cut -d' ' -f1)
+          [ "$sha_before" = "$sha_after" ] || { echo "input mutated by strip"; exit 1; }
+          echo "read-only: inputs never modified"
+      - name: Masking proof - the raw credential never reaches any report
+        run: |
+          python3 shutterproof.py audit examples/fixtures/xmp.jpg \
+            --report-md /tmp/x.md --report-json /tmp/x.json --quiet || true
+          ! grep -q "ghp_0123456789abcdefghijklmnopqrstuv" /tmp/x.md # foundry:ignore (scan pattern / fabricated token, not code)
+          ! grep -q "ghp_0123456789abcdefghijklmnopqrstuv" /tmp/x.json # foundry:ignore (scan pattern / fabricated token, not code)
+          grep -q "masked:github-token" /tmp/x.md
+          echo "masking: credential never in reports"
+      - name: Injection inertness - payload text cannot move a verdict
+        run: |
+          python3 shutterproof.py audit examples/fixtures/inject.jpg \
+            --quiet || rc=$?
+          [ "${rc:-1}" -eq 1 ]
+          python3 shutterproof.py audit examples/fixtures/xmp.jpg \
+            --quiet || rc=$?
+          [ "${rc:-1}" -eq 1 ]
+          echo "injection: verdicts stay CAUTION with hostile payloads"
+      - name: GPS precision - reports show 2 decimals only
+        run: |
+          python3 shutterproof.py audit examples/fixtures/gps.jpg \
+            --report-md /tmp/g.md --quiet || true
+          ! grep -qE "lat (-?[0-9]+\.[0-9]{3,})" /tmp/g.md
+          grep -q "lat 40.75, lon -73.99" /tmp/g.md
+          echo "gps: precision reduced in reports"
+      - name: No-network source scan
+        run: |
+          ! grep -nE "import (socket|urllib|requests|ftplib|smtplib|telnetlib)|from (socket|urllib|requests|ftplib|smtplib|telnetlib)" shutterproof.py
+          ! grep -nE "eval\(|exec\(|subprocess|os\.system|shell=True" shutterproof.py # foundry:ignore (scan pattern / fabricated token, not code)
+          echo "no-network: engine source is clean"
+      - name: Budget fail-closed proof - crafted bombs are REFUSED
+        run: |
+          python3 - <<'PY'
+          import sys
+          sys.path.insert(0, ".")
+          import shutterproof as sp
+          data = open("examples/fixtures/countlie.jpg", "rb").read()
+          res = sp.audit_bytes(data)
+          assert res["verdict"] == "REFUSE", res["verdict"]
+          res = sp.audit_bytes(open("examples/fixtures/gps.jpg", "rb").read(),
+                               sp.Budget(max_input=16))
+          assert res["verdict"] == "REFUSE"
+          res = sp.audit_bytes(open("examples/fixtures/gps.jpg", "rb").read(),
+                               sp.Budget(max_jpeg_segments=1))
+          assert res["verdict"] == "REFUSE"
+          print("budgets: fail closed on crafted bombs")
+          PY

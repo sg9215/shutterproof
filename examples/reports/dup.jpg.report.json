@@ -1,0 +1,172 @@
+{
+  "container": "JPEG",
+  "dimensions": [
+    64,
+    48
+  ],
+  "finding_count": 14,
+  "findings": [
+    {
+      "code": "SP-001",
+      "evidence": [
+        "GPS fix at lat 40.75, lon -73.99 (precision reduced in reports)"
+      ],
+      "note": "",
+      "offset": null,
+      "severity": "HIGH",
+      "surface": "JPEG APP1#1 EXIF > IFD0 > GPS IFD > GPS latitude+longitude",
+      "title": "gps-coordinates"
+    },
+    {
+      "code": "SP-001",
+      "evidence": [
+        "GPS fix at lat 51.52, lon 0.12 (precision reduced in reports)"
+      ],
+      "note": "",
+      "offset": null,
+      "severity": "HIGH",
+      "surface": "JPEG APP1#2 EXIF > IFD0 > GPS IFD > GPS latitude+longitude",
+      "title": "gps-coordinates"
+    },
+    {
+      "code": "SP-004",
+      "evidence": [
+        "GPSSatellites = 12"
+      ],
+      "note": "",
+      "offset": 154,
+      "severity": "MED",
+      "surface": "JPEG APP1#1 EXIF > IFD0 > GPS IFD > tag 0x0008 GPSSatellites",
+      "title": "gps-extended"
+    },
+    {
+      "code": "SP-004",
+      "evidence": [
+        "GPSStatus = A"
+      ],
+      "note": "",
+      "offset": 166,
+      "severity": "MED",
+      "surface": "JPEG APP1#1 EXIF > IFD0 > GPS IFD > tag 0x0009 GPSStatus",
+      "title": "gps-extended"
+    },
+    {
+      "code": "SP-004",
+      "evidence": [
+        "GPSSpeedRef = K"
+      ],
+      "note": "",
+      "offset": 178,
+      "severity": "MED",
+      "surface": "JPEG APP1#1 EXIF > IFD0 > GPS IFD > tag 0x000C GPSSpeedRef",
+      "title": "gps-extended"
+    },
+    {
+      "code": "SP-004",
+      "evidence": [
+        "GPSMapDatum = WGS-84"
+      ],
+      "note": "",
+      "offset": 214,
+      "severity": "MED",
+      "surface": "JPEG APP1#1 EXIF > IFD0 > GPS IFD > tag 0x0012 GPSMapDatum",
+      "title": "gps-extended"
+    },
+    {
+      "code": "SP-005",
+      "evidence": [
+        "GPSSpeed = [45.0]"
+      ],
+      "note": "",
+      "offset": 190,
+      "severity": "MED",
+      "surface": "JPEG APP1#1 EXIF > IFD0 > GPS IFD > tag 0x000D GPSSpeed",
+      "title": "gps-movement"
+    },
+    {
+      "code": "SP-005",
+      "evidence": [
+        "GPSTrack = [180.0]"
+      ],
+      "note": "",
+      "offset": 202,
+      "severity": "MED",
+      "surface": "JPEG APP1#1 EXIF > IFD0 > GPS IFD > tag 0x000F GPSTrack",
+      "title": "gps-movement"
+    },
+    {
+      "code": "SP-022",
+      "evidence": [
+        "2 APP1-EXIF segments (conflicting values possible)"
+      ],
+      "note": "",
+      "offset": 20,
+      "severity": "MED",
+      "surface": "JPEG APP1 EXIF",
+      "title": "duplicate-surface"
+    },
+    {
+      "code": "SP-002",
+      "evidence": [
+        "altitude 25.5 m"
+      ],
+      "note": "",
+      "offset": 130,
+      "severity": "LOW",
+      "surface": "JPEG APP1#1 EXIF > IFD0 > GPS IFD > tag 0x0006 GPSAltitude",
+      "title": "gps-altitude"
+    },
+    {
+      "code": "SP-003",
+      "evidence": [
+        "GPSTimeStamp rationals: [14.0, 30.0, 0.0]"
+      ],
+      "note": "",
+      "offset": 142,
+      "severity": "LOW",
+      "surface": "JPEG APP1#1 EXIF > IFD0 > GPS IFD > tag 0x0007 GPSTimeStamp",
+      "title": "gps-timestamp"
+    },
+    {
+      "code": "SP-003",
+      "evidence": [
+        "GPSDateStamp 2026:03:15"
+      ],
+      "note": "",
+      "offset": 226,
+      "severity": "LOW",
+      "surface": "JPEG APP1#1 EXIF > IFD0 > GPS IFD > tag 0x001D GPSDateStamp",
+      "title": "gps-timestamp"
+    },
+    {
+      "code": "SP-007",
+      "evidence": [
+        "Acme"
+      ],
+      "note": "",
+      "offset": 40,
+      "severity": "INFO",
+      "surface": "JPEG APP1#1 EXIF > IFD0 > tag 0x010F Make",
+      "title": "camera-identity"
+    },
+    {
+      "code": "SP-007",
+      "evidence": [
+        "Acme"
+      ],
+      "note": "",
+      "offset": 381,
+      "severity": "INFO",
+      "surface": "JPEG APP1#2 EXIF > IFD0 > tag 0x010F Make",
+      "title": "camera-identity"
+    }
+  ],
+  "input": "examples/fixtures/dup.jpg",
+  "masking_operations": 0,
+  "risk": 99,
+  "sha256": "01cb2ddfc38a2b45508c82da85f4d6f385a95f1df64f6dc0c894720df4677267",
+  "size": 590,
+  "tool": "shutterproof",
+  "verdict": "CAUTION",
+  "version": "1.0.0"
+}

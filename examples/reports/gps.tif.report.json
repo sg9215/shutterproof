@@ -1,0 +1,147 @@
+{
+  "container": "TIFF",
+  "dimensions": null,
+  "finding_count": 12,
+  "findings": [
+    {
+      "code": "SP-001",
+      "evidence": [
+        "GPS fix at lat 40.75, lon -73.99 (precision reduced in reports)"
+      ],
+      "note": "",
+      "offset": null,
+      "severity": "HIGH",
+      "surface": "TIFF IFD0 > IFD0 > GPS IFD > GPS latitude+longitude",
+      "title": "gps-coordinates"
+    },
+    {
+      "code": "SP-009",
+      "evidence": [
+        "J. Photographer"
+      ],
+      "note": "",
+      "offset": 70,
+      "severity": "HIGH",
+      "surface": "TIFF IFD0 > IFD0 > tag 0x013B Artist",
+      "title": "owner-contact"
+    },
+    {
+      "code": "SP-004",
+      "evidence": [
+        "GPSSatellites = 12"
+      ],
+      "note": "",
+      "offset": 184,
+      "severity": "MED",
+      "surface": "TIFF IFD0 > IFD0 > GPS IFD > tag 0x0008 GPSSatellites",
+      "title": "gps-extended"
+    },
+    {
+      "code": "SP-004",
+      "evidence": [
+        "GPSStatus = A"
+      ],
+      "note": "",
+      "offset": 196,
+      "severity": "MED",
+      "surface": "TIFF IFD0 > IFD0 > GPS IFD > tag 0x0009 GPSStatus",
+      "title": "gps-extended"
+    },
+    {
+      "code": "SP-004",
+      "evidence": [
+        "GPSSpeedRef = K"
+      ],
+      "note": "",
+      "offset": 208,
+      "severity": "MED",
+      "surface": "TIFF IFD0 > IFD0 > GPS IFD > tag 0x000C GPSSpeedRef",
+      "title": "gps-extended"
+    },
+    {
+      "code": "SP-004",
+      "evidence": [
+        "GPSMapDatum = WGS-84"
+      ],
+      "note": "",
+      "offset": 244,
+      "severity": "MED",
+      "surface": "TIFF IFD0 > IFD0 > GPS IFD > tag 0x0012 GPSMapDatum",
+      "title": "gps-extended"
+    },
+    {
+      "code": "SP-005",
+      "evidence": [
+        "GPSSpeed = [45.0]"
+      ],
+      "note": "",
+      "offset": 220,
+      "severity": "MED",
+      "surface": "TIFF IFD0 > IFD0 > GPS IFD > tag 0x000D GPSSpeed",
+      "title": "gps-movement"
+    },
+    {
+      "code": "SP-005",
+      "evidence": [
+        "GPSTrack = [180.0]"
+      ],
+      "note": "",
+      "offset": 232,
+      "severity": "MED",
+      "surface": "TIFF IFD0 > IFD0 > GPS IFD > tag 0x000F GPSTrack",
+      "title": "gps-movement"
+    },
+    {
+      "code": "SP-011",
+      "evidence": [
+        "shutterproof-demo "
+      ],
+      "note": "",
+      "offset": 58,
+      "severity": "MED",
+      "surface": "TIFF IFD0 > IFD0 > tag 0x0131 Software",
+      "title": "software-host"
+    },
+    {
+      "code": "SP-002",
+      "evidence": [
+        "altitude 25.5 m"
+      ],
+      "note": "",
+      "offset": 160,
+      "severity": "LOW",
+      "surface": "TIFF IFD0 > IFD0 > GPS IFD > tag 0x0006 GPSAltitude",
+      "title": "gps-altitude"
+    },
+    {
+      "code": "SP-003",
+      "evidence": [
+        "GPSTimeStamp rationals: [14.0, 30.0, 0.0]"
+      ],
+      "note": "",
+      "offset": 172,
+      "severity": "LOW",
+      "surface": "TIFF IFD0 > IFD0 > GPS IFD > tag 0x0007 GPSTimeStamp",
+      "title": "gps-timestamp"
+    },
+    {
+      "code": "SP-003",
+      "evidence": [
+        "GPSDateStamp 2026:03:15"
+      ],
+      "note": "",
+      "offset": 256,
+      "severity": "LOW",
+      "surface": "TIFF IFD0 > IFD0 > GPS IFD > tag 0x001D GPSDateStamp",
+      "title": "gps-timestamp"
+    }
+  ],
+  "input": "examples/fixtures/gps.tif",
+  "masking_operations": 0,
+  "risk": 99,
+  "sha256": "c2953eac3bdffef77b31592e0633ecb2178b2a3f95a9e8dc24b545b07a359b5d",
+  "size": 424,
+  "tool": "shutterproof",
+  "verdict": "CAUTION",
+  "version": "1.0.0"
+}
