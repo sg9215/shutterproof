@@ -2,7 +2,7 @@
 
 - tool: shutterproof 1.0.0
 - input: examples/fixtures/gps.jpg (804 bytes)
-- output: /home/z/my-project/shutterproof/examples/stripped/gps.stripped.jpg (94 bytes)
+- output: examples/stripped/gps.stripped.jpg (94 bytes)
 - container: JPEG
 - input sha256: cff43df574df3c07820229882de893430e4581282861f00416ecfd678619128d
 - output sha256: 65afeff9a8bd8c3c1c27ad038af6a25f00641d074030d585e1f4cf7a77fd6b33
